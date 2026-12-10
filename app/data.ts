@@ -1,0 +1,164 @@
+// All page content lives here. The components only decide how it looks.
+
+export type Filter = 'next' | 'react' | 'framer' | 'serverless' | 'jquery' | 'svelte' | 'js'
+
+export type Project = {
+  name: string
+  type: string
+  /** colour class for the card type, for example t-next */
+  tint: string
+  /** the filter chips this card answers to */
+  tools: Filter[]
+  move: string
+  stack: string
+  href?: string
+  img?: { src: string; alt: string }
+  /** two letters drawn on the card when there is no screenshot */
+  drawn?: string
+  retired?: boolean
+}
+
+export const projects: Project[] = [
+  { name: 'Randomizer', type: 'JavaScript', tint: 't-js', tools: ['js'], href: 'https://markanthonyuy.com/randomizer/', img: { src: '/assets/work/randomizer.jpg', alt: 'Randomizer: a random team generator form' }, move: 'Splits a list of names into random teams.', stack: 'HTML, CSS, JavaScript' },
+  { name: 'Marktip', type: 'jQuery', tint: 't-jquery', tools: ['jquery'], href: 'https://markanthonyuy.com/markTip/', img: { src: '/assets/work/marktip.jpg', alt: 'markTip.js: a jQuery tooltip plugin demo page' }, move: 'A tooltip plugin, with its own demo page.', stack: 'JavaScript, jQuery' },
+  { name: 'Libre Manga', type: 'jQuery', tint: 't-jquery', tools: ['jquery'], drawn: 'LM', retired: true, move: 'My first manga reader. Its API went offline.', stack: 'HTML, CSS, jQuery' },
+  { name: 'Manga Libre', type: 'Backbone', tint: 't-backbone', tools: ['jquery'], drawn: 'ML', retired: true, move: 'The reader again, rebuilt in Backbone.', stack: 'Backbone, jQuery' },
+  { name: 'Palitan', type: 'React', tint: 't-react', tools: ['react'], href: 'https://markanthonyuy.com/palitan/', img: { src: '/assets/work/palitan.jpg', alt: 'Palitan: a currency converter from euro to dollar' }, move: 'Converts one currency to another.', stack: 'React' },
+  { name: 'Dota 2 Earnings', type: 'Next.js', tint: 't-next', tools: ['next', 'framer', 'serverless'], href: 'https://dota2earnings.now.sh/', img: { src: '/assets/work/dota2earn.jpg', alt: 'Dota 2 Earnings: professional players ranked by prize money' }, move: 'Ranks pro players by prize money.', stack: 'Next.js, Framer Motion, serverless' },
+  { name: 'Dota 2 Leaderboards', type: 'Next.js', tint: 't-next', tools: ['next', 'framer', 'serverless'], href: 'https://dota2leaderboards.now.sh/', img: { src: '/assets/work/dota2lb.jpg', alt: 'Dota 2 Leaderboards: players ranked by region' }, move: 'Ranks the best players in each region.', stack: 'Next.js, Framer Motion, serverless' },
+  { name: 'Pokemon DB', type: 'Next.js', tint: 't-next', tools: ['next', 'framer'], href: 'https://pokedb.now.sh/', img: { src: '/assets/work/pokedb.jpg', alt: 'Pokemon DB showing a Bulbasaur card' }, move: 'Look up any Pokemon and its stats.', stack: 'Next.js, Framer Motion, Sass' },
+  { name: 'Cryptomark', type: 'React', tint: 't-react', tools: ['react'], href: 'https://cryptomark.now.sh/', img: { src: '/assets/work/cryptomark.jpg', alt: 'Cryptomark: a live table of cryptocurrency prices' }, move: 'A live table of crypto prices.', stack: 'React, Bulma' },
+  { name: 'Philippine UITF', type: 'React', tint: 't-react', tools: ['react'], href: 'https://uitf.now.sh/', img: { src: '/assets/work/uitf.jpg', alt: 'Philippine UITF Listing with a fund picker' }, move: 'Lists and compares Philippine UITF funds.', stack: 'React, Material UI, PWA' },
+  { name: 'Covid-19 PH Tracker', type: 'React', tint: 't-react', tools: ['react'], href: 'https://covid-19-ph.vercel.app/', img: { src: '/assets/work/covid.jpg', alt: 'Covid-19 PH Tracker dashboard with case counts' }, move: 'Case counts for the Philippines.', stack: 'React, Tailwind CSS' },
+  { name: 'Bingoo', type: 'React', tint: 't-react', tools: ['react', 'framer'], href: 'https://bingoo.now.sh/', img: { src: '/assets/work/bingoo.jpg', alt: 'Bingoo: the start screen of a bingo game' }, move: 'A bingo game for the browser.', stack: 'React, Framer Motion, styled-components' },
+  { name: 'This website, v2', type: 'Next.js', tint: 't-next', tools: ['next', 'framer'], href: 'https://markanthonyuy.com/', drawn: 'TW', move: 'The last version of this site.', stack: 'Next.js, Framer Motion, PWA' },
+  { name: 'Jejenator', type: 'Svelte', tint: 't-svelte', tools: ['svelte'], href: 'https://jejenator.netlify.app/', img: { src: '/assets/work/jejenator.jpg', alt: 'Jejenator: a text field that turns words into Jejemon' }, move: 'Turns plain words into Jejemon.', stack: 'Svelte' },
+  { name: 'Puck Board Game', type: 'Pug', tint: 't-pug', tools: ['js'], href: 'https://codepen.io/markanthonyuy/pen/qBbNGQJ', drawn: 'PB', move: 'A small board game on CodePen.', stack: 'Pug, JavaScript' },
+  { name: 'Purple Hacker News', type: 'Next.js', tint: 't-next', tools: ['next'], href: 'https://newshacker.vercel.app/', img: { src: '/assets/work/newshacker.jpg', alt: 'The purple Hacker News reader showing top stories' }, move: 'Hacker News, in purple.', stack: 'Next.js, styled-components' },
+  { name: 'GitHub Jobs', type: 'React', tint: 't-react', tools: ['react', 'serverless'], href: 'https://ghjobs.netlify.app/', img: { src: '/assets/work/ghjobs.jpg', alt: 'GitHub Jobs search over a desk photograph' }, move: 'Searches the GitHub Jobs board.', stack: 'React, Material UI, serverless' },
+  { name: 'Manga Go', type: 'Next.js', tint: 't-next', tools: ['next'], href: 'https://mangago.vercel.app/', img: { src: '/assets/work/mangago.jpg', alt: 'Manga Go: a grid of manga titles with page controls' }, move: 'Discover manga on the go.', stack: 'Next.js, Chakra UI, Valtio' },
+  { name: 'Uno’s Records', type: 'Next.js', tint: 't-next', tools: ['next', 'framer'], href: 'https://uno-records.vercel.app/', drawn: 'UR', move: 'A record book for my son, Uno.', stack: 'Next.js, Framer Motion' },
+  { name: 'Uno’s Baptism', type: 'Next.js', tint: 't-next', tools: ['next'], href: 'https://uno-baptism.vercel.app/', drawn: 'UB', move: 'The invitation site for Uno’s baptism.', stack: 'Next.js, Cloudinary' },
+]
+
+/** The three cards fanned behind Mark's card in the hero. */
+export const handCards: Project[] = ['Pokemon DB', 'Manga Go', 'Purple Hacker News'].map(
+  (name) => projects.find((p) => p.name === name)!,
+)
+
+export const filters: { id: Filter | 'all'; label: string }[] = [
+  { id: 'all', label: 'Every card' },
+  { id: 'next', label: 'Next.js' },
+  { id: 'react', label: 'React' },
+  { id: 'framer', label: 'Framer Motion' },
+  { id: 'serverless', label: 'Serverless' },
+  { id: 'jquery', label: 'jQuery' },
+  { id: 'svelte', label: 'Svelte' },
+]
+
+export const facts = [
+  { n: '15+', text: 'years on the web, since PSD-to-HTML' },
+  { n: '20', text: 'side projects, one for each new tool' },
+  { n: '8', text: 'of them built with Next.js' },
+  { n: '2', text: 'kids at home, Uno and Una' },
+]
+
+export type Job = {
+  id: string
+  company: string
+  /** short name on the career rail */
+  short: string
+  /** tooltip on the career rail */
+  span: string
+  /** years, sets the height of the rail segment */
+  years: number
+  when: string
+  role: string
+  did: string[]
+  tags: string
+  now?: boolean
+}
+
+export const jobs: Job[] = [
+  { id: 'job-reckon', company: 'Reckon', short: 'Reckon', span: '2022–now', years: 4, when: 'Present', role: 'Senior Front-end Engineer', now: true, did: ['I build new features for payroll software.', 'I turn product requirements into clear tickets for the team, and write the UI and bug tickets in Jira.', 'As release captain, I cut release branches, deploy to staging, run the test rounds, and manage blue-green releases to production.'], tags: 'React · Next.js · TypeScript · TanStack · Apollo · GraphQL' },
+  { id: 'job-penbrothers', company: 'Pen Brothers', short: 'Pen Bros', span: '2021–2022', years: 1, when: '2021 – 2022', role: 'Full Stack Developer', did: ['I built a mobile app for iOS and Android, and its web admin.'], tags: 'React Native · Expo · TypeScript · GraphQL · Node.js · AWS Amplify' },
+  { id: 'job-bssingapore', company: 'BS Singapore', short: 'BS Singapore', span: '2016–2021', years: 5, when: '2016 – 2021', role: 'Senior Front-end Developer', did: ['I built new website features and responsive layouts, and fixed production bugs.'], tags: 'PHP · JavaScript · jQuery · Sass · HTML · Git and SVN' },
+  { id: 'job-oqs', company: 'Outsourced QA Services', short: 'OQS', span: '2015', years: 1, when: '2015', role: 'Senior Front-end Developer', did: ['I built new features and improved the responsive design.'], tags: 'JavaScript · jQuery · CSS · Bash' },
+  { id: 'job-stratpoint', company: 'Stratpoint Global Outsourcing', short: 'Stratpoint', span: '2012–2014', years: 2, when: '2012 – 2014', role: 'Software Engineer', did: ['I built website features and responsive layouts, and fixed bugs, for clients such as Globe and TV5.'], tags: 'JavaScript · PHP · MySQL · Linux' },
+  { id: 'job-ilium', company: 'Ilium Philippines', short: 'Ilium', span: '2010–2012', years: 2, when: '2010 – 2012', role: 'Technical Consultant', did: ['I built website features and responsive layouts.'], tags: 'JavaScript · jQuery · CSS' },
+  { id: 'job-simplex', company: 'Simplex Internet', short: 'Simplex', span: '2010', years: 1, when: '2010', role: 'Front-End Web Developer', did: ['I turned PSD designs into pixel-perfect HTML. This is where it started.'], tags: 'JavaScript · jQuery · CSS · HTML' },
+]
+
+export const railTicks = [
+  { label: 'Now', p: 0, g: '0px' },
+  { label: '2022', p: 0.25, g: '2px' },
+  { label: '2018', p: 0.5, g: '8px' },
+  { label: '2014', p: 0.75, g: '16px' },
+  { label: '2010', p: 1, g: '24px' },
+]
+
+export const clientWork = [
+  { role: 'Creator / Fullstack dev', name: 'B-Engine', text: 'I created and built B-Engine, a directory of Filipino and Asian food, shops, services and events across Belgium.', tags: 'VPS · PocketBase · TanStack Start · Tailscale', href: 'https://b-engine.be/', link: 'b-engine.be' },
+  { role: 'Lead Developer', name: 'GameOne PH (Mobile app)', text: 'I chose and built the stack, the features and the CI/CD pipeline, and ran the App Store and Play Store releases.', tags: 'React Native · Expo · TypeScript · Apollo · GitHub Actions', href: 'https://gameone.ph/', link: 'gameone.ph' },
+  { role: 'Software Engineer', name: 'Friends of Calile', text: 'I built the iOS and Android app and its web admin.', tags: 'React Native · Expo · React · Node.js · AWS Amplify', href: 'https://thecalilehotel.com/friends-of-calile/', link: 'thecalilehotel.com' },
+  { role: 'Software Engineer', name: 'BabbleBuy', text: 'I built the mobile app and the web admin for both platforms.', tags: 'React Native · React · TypeScript · Firebase', href: 'https://babblebuy.com/', link: 'babblebuy.com' },
+  { role: 'Lead Developer', name: 'TC Aluminium', text: 'I redesigned the responsive UI and built the ordering system.', tags: 'React · MobX · Node.js', href: 'https://tcaluminium.com/', link: 'tcaluminium.com' },
+]
+
+type Tool = { pip: string; label: string; note?: string }
+
+export const toolGroups: { title: string; items: Tool[] }[] = [
+  {
+    title: 'Every day',
+    items: [
+      { pip: 't-next', label: 'Next.js', note: '8 projects' },
+      { pip: 't-react', label: 'React', note: '6 projects' },
+      { pip: 't-mac', label: 'Framer Motion', note: '6 projects' },
+      { pip: 't-jquery', label: 'TanStack', note: 'at Reckon and in my own apps' },
+      { pip: 't-js', label: 'JavaScript and TypeScript', note: 'since day one' },
+      { pip: 't-pug', label: 'HTML and CSS', note: 'since PSD-to-HTML' },
+      { pip: 't-svelte', label: 'Node.js and PHP', note: 'the back end' },
+    ],
+  },
+  {
+    title: 'AI in my workflow',
+    items: [
+      { pip: 't-pug', label: 'Claude Code', note: 'my daily pair' },
+      { pip: 't-next', label: 'Pi', note: 'coding agent' },
+      { pip: 't-svelte', label: 'Herdr', note: 'where my agents run' },
+      { pip: 't-mac', label: 'GitHub Copilot and ChatGPT' },
+      { pip: 't-react', label: 'Agentic coding', note: 'plan, build, review' },
+      { pip: 't-js', label: 'Prompt and context engineering' },
+      { pip: 't-svelte', label: 'n8n', note: 'AI workflows and automation' },
+      { pip: 't-jquery', label: 'LLM integration', note: 'AI features in apps' },
+      { pip: 't-react', label: 'ComfyUI', note: 'image and video workflows' },
+    ],
+  },
+  {
+    title: 'Mobile and shipping',
+    items: [
+      { pip: 't-react', label: 'React Native', note: '8 years' },
+      { pip: 't-next', label: 'Expo', note: '6 years' },
+      { pip: 't-js', label: 'App Store and Play Store releases' },
+      { pip: 't-mac', label: 'GitHub Actions', note: 'CI/CD' },
+    ],
+  },
+  {
+    title: 'Styling and tools',
+    items: [
+      { pip: 't-react', label: 'Sass and Tailwind CSS' },
+      { pip: 't-mac', label: 'Material UI and Bootstrap' },
+      { pip: 't-svelte', label: 'Firebase and serverless', note: '3 projects' },
+      { pip: 't-js', label: 'Git, Bash and Linux', note: 'Ubuntu first' },
+      { pip: 't-next', label: 'Visual Studio Code' },
+      { pip: 't-pug', label: 'Google Lighthouse', note: 'my friend' },
+    ],
+  },
+]
+
+export const socials = {
+  linkedin: 'https://www.linkedin.com/in/uymarkanthony/',
+  github: 'https://github.com/markanthonyuy',
+  twitter: 'https://twitter.com/markanthonyuy',
+  instagram: 'https://instagram.com/macmac.uy',
+}

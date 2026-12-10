@@ -1,11 +1,24 @@
-Dear future self,
+# Personal Website
 
-You messed up this repository! Idiot!
+[markanthonyuy.com](https://markanthonyuy.com/)
 
-Your branch [v2](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/v2) is now your nextjs dev while the branch [master](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/master) is the output file of nextjs SSG. Please remember that.
+Source for the site, built with Next.js 16 (App Router, React 19, TypeScript) as a static export.
+GitHub Pages serves the built files from the `master` branch.
 
-P.S. Please fix this in the future so we both can live in peace.
+## Develop
 
-Yours truly,
+1. Run `npm install`.
+2. Run `npm run dev` and open http://localhost:3000.
 
-Mark in the past
+Page content (projects, jobs, tools) lives in `app/data.ts`.
+
+## Deploy
+
+1. Run `npm run build`. Next.js writes the static site to `/out`.
+2. Check it: run `npm start` and open http://localhost:8080.
+3. Run `sh scripts/deploy.sh ../markanthonyuy.github.io`. The path is a checkout of the `master` branch.
+4. In that checkout, commit and push to `master`.
+
+`npm run deploy` runs steps 1 and 3 together.
+
+`public/sw.js` removes the service worker that the old Next 10 site installed. Keep it.

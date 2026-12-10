@@ -1,19 +1,25 @@
 {
   "name": "markanthonyuy.github.io",
-  "version": "0.1.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next export",
-    "start": "next start"
+    "build": "next build",
+    "start": "npx http-server out",
+    "lint": "eslint .",
+    "deploy": "npm run build && sh scripts/deploy.sh"
   },
   "dependencies": {
-    "framer-motion": "^1.11.0",
-    "fs-extra": "^9.0.0",
-    "next": "10",
-    "next-pwa": "^3.0.1",
-    "react": "16.13.1",
-    "react-dom": "16.13.1",
-    "sass": "^1.26.5"
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "typescript": "^6.0.3"
   }
 }
