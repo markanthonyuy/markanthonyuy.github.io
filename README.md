@@ -1,11 +1,8 @@
 # Personal Website
 
-[markanthonyuy.com](http://markanthonyuy.com/)
+[markanthonyuy.com](https://markanthonyuy.com/)
 
-## How to generate build
+This branch holds the built site that GitHub Pages serves. Do not edit these files by hand.
 
-1. Checkout [v2](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/v2) branch
-2. Make updates you want
-3. Run `npm run build` (This will generate file in `/out` folder)
-4. Verify it's working by going to `/out` folder and run `http-server`
-5. Once verified working, run this command `cp -r ./out/. ../markanthonyuy.com/.` (This will copy the contents of `/out` folder to `/markanthonyuy.com` folder where you will push it to the repository. `/markanthonyuy.com` should be pointing to your [master](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/master) branch)
+The source is a Next.js 16 app on the [v2](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/v2) branch.
+Its README explains how to build and deploy.

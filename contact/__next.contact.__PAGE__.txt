@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/3ywv_00rnvqso.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","meta",null,{"httpEquiv":"refresh","content":"0; url=/#contact"}],["$","p",null,{"style":{"padding":"2rem"},"children":["This page moved. ",["$","a",null,{"href":"/#contact","children":"Go to markanthonyuy.com"}]]}]],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"contact","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ywv_00rnvqso.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","className":"_2D8eva_variable ZDlimW_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var r=document.documentElement,t=null,p=null;r.classList.add('js');\ntry{t=localStorage.getItem('theme');p=localStorage.getItem('pixel')}catch(e){}\nif(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'space':'day';\nr.setAttribute('data-theme',t);if(p==='on')r.setAttribute('data-pixel','on')})()"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"frame","style":{"minHeight":"70vh","display":"grid","placeContent":"center","textAlign":"center","gap":"1rem"},"children":[["$","h1",null,{"className":"h2","children":"This card is not in the deck"}],["$","p",null,{"children":["$","$L6",null,{"className":"btn","href":"/","children":"Back to markanthonyuy.com"}]}]]}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffd23f"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mark Anthony Uy — Front-end software engineer"}],["$","meta","1",{"name":"description","content":"Mark Anthony Uy, Mac to most people. A front-end software engineer with 15+ years on the web and twenty side projects, from jQuery to Next.js."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/assets/me.jpg"}],["$","$L15","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"SZ9KfdMtH0HFDBEBF6AlB"}
+f:null
+8:300
+17:true
+8:C
+a:"$undefined"
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"
