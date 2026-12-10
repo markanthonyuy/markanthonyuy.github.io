@@ -2,7 +2,7 @@
 
 [markanthonyuy.com](https://markanthonyuy.com/)
 
-This branch holds the built site that GitHub Pages serves. Do not edit these files by hand.
+**Do not edit this branch by hand.** `master` holds only the built site that GitHub Pages publishes. The deploy script overwrites these files.
 
-The source is a Next.js 16 app on the [v2](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/v2) branch.
-Its README explains how to build and deploy.
+- To change the site, edit the source on the [v2](https://github.com/markanthonyuy/markanthonyuy.github.io/tree/v2) branch. Locally it is the `markanthonyuy.github.io-v2` worktree next to this folder.
+- To publish a change, follow the "Deploy" steps in the `v2` README.
