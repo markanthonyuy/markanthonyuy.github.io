@@ -8,9 +8,9 @@ const pixel = Pixelify_Sans({ subsets: ['latin'], weight: ['400', '700'], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://markanthonyuy.com'),
-  title: 'Mark Anthony Uy — Front-end software engineer',
+  title: 'Mark Anthony Uy — Senior Front-end Engineer',
   description:
-    'Mark Anthony Uy, Mac to most people. A front-end software engineer with 15+ years on the web and twenty side projects, from jQuery to Next.js.',
+    'Mark Anthony Uy, Mac to most people. Senior front-end engineer building websites and mobile apps. Explore client work, 20 side projects and a career that started in 2010.',
   icons: { icon: '/assets/me.jpg' },
 }
 

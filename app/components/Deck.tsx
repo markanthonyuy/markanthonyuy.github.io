@@ -1,17 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { filters, projects, type Filter } from '../data'
+import { filters, projects, selectProjects, views, type Selection } from '../data'
 import { finePointer, reducedMotion, tilt, untilt } from '../lib/root'
 import Card from './Card'
 
 const CARD_VARS: [string, string] = ['--rx', '--ry']
 
-/** The twenty cards. Pick a type, and the deck turns over every card that does not match. */
 export default function Deck() {
-  const [filter, setFilter] = useState<Filter | 'all'>('all')
-  const label = filters.find((f) => f.id === filter)!.label
-  const hits = projects.filter((p) => filter === 'all' || p.tools.includes(filter)).length
+  const [selection, setSelection] = useState<Selection>('featured')
+  const visible = selectProjects(selection)
+  const tool = filters.find(f => f.id === selection)
 
   // 3D: each card tilts under the pointer
   const onMove = (e: React.PointerEvent<HTMLLIElement>) => {
@@ -21,45 +20,41 @@ export default function Deck() {
 
   return (
     <>
-      <div className="filter rise" role="group" aria-label="Filter the projects by tool" style={{ '--d': '140ms' } as React.CSSProperties}>
-        {filters.map((f) => (
-          <button key={f.id} className="chip" type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-            {f.label}
+      <div className="filter rise" role="group" aria-label="Browse side projects">
+        {views.map(view => (
+          <button key={view.id} className="chip" type="button" aria-pressed={selection === view.id} onClick={() => setSelection(view.id)}>
+            {view.label}
           </button>
         ))}
+        <select className="chip" aria-label="Filter all projects by tool" value={tool?.id ?? 'all'}
+          onChange={e => setSelection(e.target.value as Selection)}>
+          <option value="all">All tools</option>
+          {filters.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}
+        </select>
+        <p className="status" aria-live="polite">
+          {visible.length} of {projects.length} cards{tool && ` · ${tool.label}`}
+        </p>
       </div>
-      <p className="status" id="deck-status" aria-live="polite">
-        {filter === 'all' ? (
-          <><b>20 cards</b> face up, from jQuery to Next.js.</>
-        ) : (
-          <><b>{hits} {hits === 1 ? 'card' : 'cards'}</b> face up for {label}. The rest are face down.</>
-        )}
-      </p>
       <ul className="deck" role="list">
-        {projects.map((p, i) => {
-          // the "down" state is an attribute, so React never rewrites the class that the scroll-in animation adds
-          const down = filter !== 'all' && !p.tools.includes(filter)
-          return (
-            <li
-              key={p.name}
-              className={`slot ${p.tint}${p.retired ? ' retired' : ''}`}
-              data-down={down || undefined}
-              style={{ '--i': i } as React.CSSProperties}
-              onPointerMove={onMove}
-              onPointerLeave={onLeave}
-            >
-              {p.retired ? (
-                <div className="slot-link is-retired">
-                  <Card project={p} />
-                </div>
-              ) : (
-                <a className="slot-link" href={p.href} target="_blank" rel="noopener">
-                  <Card project={p} />
-                </a>
-              )}
-            </li>
-          )
-        })}
+        {projects.map(p => (
+          <li
+            key={p.name}
+            className={`slot ${p.tint}${p.retired ? ' retired' : ''}`}
+            hidden={!visible.includes(p)}
+            onPointerMove={p.retired ? undefined : onMove}
+            onPointerLeave={onLeave}
+          >
+            {p.retired ? (
+              <div className="slot-link is-retired">
+                <Card project={p} />
+              </div>
+            ) : (
+              <a className="slot-link" href={p.href} target="_blank" rel="noopener">
+                <Card project={p} linked />
+              </a>
+            )}
+          </li>
+        ))}
       </ul>
     </>
   )

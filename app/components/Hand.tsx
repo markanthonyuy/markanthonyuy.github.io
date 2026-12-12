@@ -75,9 +75,9 @@ export default function Hand() {
                     <Image src="/assets/me.jpg" width={400} height={400} alt="Mark Anthony Uy in a dark suit, smiling" preload />
                   </span>
                   <span className="stats">
-                    <span><b>15+ years</b> on the web</span>
-                    <span><b>20 projects</b> from jQuery to Next.js</span>
-                    <span><b>Special move</b> learning never stops</span>
+                    <span><b>Stack</b> React &amp; TypeScript</span>
+                    <span><b>Off duty</b> NBA &amp; Dota 2</span>
+                    <span><b>Power-up</b> Curiosity</span>
                   </span>
                 </span>
               </span>
@@ -88,6 +88,12 @@ export default function Hand() {
           </button>
         </div>
       </div>
+      <span className="hand-hint" aria-hidden="true">
+        Pick a card
+        <svg viewBox="0 0 44 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 22Q32 29 38 4m-10 7 10-8 4 12" />
+        </svg>
+      </span>
     </div>
   )
 }

@@ -15,6 +15,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       className="theme-toggle"
+      title="Space mode"
       aria-pressed={space}
       onClick={() => {
         const next = space ? 'day' : 'space'

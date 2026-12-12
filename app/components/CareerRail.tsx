@@ -52,6 +52,8 @@ export default function CareerRail() {
         const job = jobEls[id]
         if (!job) return
         e.preventDefault()
+        const details = job.querySelector('details')
+        if (details) details.open = true
         const stick = parseFloat(getComputedStyle(bar).top) || 0
         const r = job.getBoundingClientRect()
         const y = scrollY + r.top + r.height / 2 - (stick + seg(a).offsetTop + seg(a).offsetHeight / 2)
@@ -115,7 +117,7 @@ export default function CareerRail() {
       <ol className="cb-track" role="list" aria-label="Seven teams on a timeline from now back to 2010">
         {jobs.map((j, i) => (
           <li key={j.id} className={j.now ? 'cb-seg now' : 'cb-seg'} style={{ '--y': j.years, '--i': i } as React.CSSProperties}>
-            <a href={`#${j.id}`} data-job={j.id} title={`${j.company}, ${j.span}`}>
+            <a href={`#${j.id}`} data-job={j.id} aria-label={`${j.company}, ${j.span}`} title={`${j.company}, ${j.span}`}>
               <span className="cb-name">{j.short}</span>
             </a>
           </li>

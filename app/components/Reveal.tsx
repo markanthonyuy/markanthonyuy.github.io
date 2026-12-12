@@ -7,9 +7,23 @@ import { reducedMotion } from '../lib/root'
 export default function Reveal() {
   useEffect(() => {
     const items = document.querySelectorAll('.rise, .deck .slot')
-    if (!('IntersectionObserver' in window) || reducedMotion()) {
+    if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('in'))
       return
+    }
+    const top = document.querySelector<HTMLElement>('.to-top')!
+    const visible = new Set<Element>()
+    const edges = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      top.hidden = visible.size > 0
+    })
+    document.querySelectorAll('#top, .rocket').forEach(el => edges.observe(el))
+    if (reducedMotion()) {
+      items.forEach(el => el.classList.add('in'))
+      return () => edges.disconnect()
     }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -18,9 +32,12 @@ export default function Reveal() {
           io.unobserve(en.target)
         }
       })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+    }, { rootMargin: '0px 0px 40px 0px' })
     items.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    return () => {
+      edges.disconnect()
+      io.disconnect()
+    }
   }, [])
   return null
 }

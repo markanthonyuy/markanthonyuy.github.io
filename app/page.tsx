@@ -4,6 +4,7 @@ import Deck from './components/Deck'
 import Hand from './components/Hand'
 import HoloJob from './components/HoloJob'
 import MailLink from './components/MailLink'
+import MobileMenu from './components/MobileMenu'
 import PixelStamp from './components/PixelStamp'
 import Reveal from './components/Reveal'
 import Rocket from './components/Rocket'
@@ -17,6 +18,17 @@ import { clientWork, facts, jobs, socials, toolGroups } from './data'
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
 const ext = { target: '_blank', rel: 'noopener' }
 
+const links = (
+  <>
+    <a href="#featured">Work</a>
+    <a href="#work">Deck</a>
+    <a href="#career">Career</a>
+    <a href="#tools">Tools</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </>
+)
+
 const scallop = (path: string, className = 'scallop') => (
   <svg className={className} viewBox="0 0 120 5" preserveAspectRatio="none" aria-hidden="true">
     <path d={path} />
@@ -26,7 +38,7 @@ const scallop = (path: string, className = 'scallop') => (
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#work">Skip to the projects</a>
+      <a className="skip" href="#featured">Skip to the projects</a>
       <Starfield />
       <svg className="px-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <filter id="px" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
@@ -43,23 +55,20 @@ export default function Home() {
         <nav className="bar frame" aria-label="Main">
           <a className="wordmark" href="#top">Mark Uy<span className="tagline">To infinity and beyond</span></a>
           <div className="bar-links">
-            <a href="#work">Work</a>
-            <a href="#career">Career</a>
-            <a href="#tools">Tools</a>
-            <a href="#about">About</a>
+            <div className="sections">{links}</div>
             <SoundToggle />
             <ThemeToggle />
-            <MailLink className="btn">Email me</MailLink>
+            <MobileMenu>{links}</MobileMenu>
           </div>
         </nav>
 
         <div className="hero-body frame">
           <div className="hero-text">
             <h1 className="rise">Mark Anthony&nbsp;Uy</h1>
-            <p className="hero-lead rise" style={d(90)}>A front-end software engineer. 15+ years on the web, and twenty side projects to show for it.</p>
+            <p className="hero-lead rise" style={d(90)}>Senior Front-end Engineer building websites and mobile apps. <span>On the web since 2010. Still curious.</span></p>
             <div className="hero-actions rise" style={d(180)}>
-              <MailLink className="btn btn-big">Email me</MailLink>
-              <a className="text-link" href="#work">Open the deck of twenty</a>
+              <a className="btn btn-big" href="#featured">Explore my work <span aria-hidden="true">↓</span></a>
+              <MailLink className="text-link">Email me</MailLink>
             </div>
           </div>
           <Hand />
@@ -73,14 +82,30 @@ export default function Home() {
       </header>
 
       <main>
+        <section className="featured frame" id="featured" aria-labelledby="featured-title">
+          <h2 className="h2 rise" id="featured-title">Featured work</h2>
+          <ul className="pro" role="list">
+            {clientWork.map(c => (
+              <li key={c.name} className="pro-card rise">
+                {c.image && <Image src={c.image} alt={c.alt} width={1100} height={720} />}
+                <p className="pro-role">{c.role}</p>
+                <h3>{c.name}</h3>
+                <p>{c.text}</p>
+                <p className="pro-tags">{c.tags}</p>
+                <a href={c.href} {...ext}>{c.link} <span aria-hidden="true">↗</span></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="work" id="work" aria-labelledby="work-title">
           <div className="frame">
             <div className="work-head">
-              <h2 className="h2 rise" id="work-title">Twenty cards, one per tool</h2>
-              <p className="rise" style={d(80)}>Every new tool I learn becomes a side project (Pre-AI). Pick a type, and the deck turns over every card that does not match.</p>
+              <h2 className="h2 rise" id="work-title">The side project deck</h2>
+              <p className="rise" style={d(80)}>I learn new tools by building things. Here are 20 experiments, from a jQuery tooltip to a Next.js manga reader.</p>
             </div>
             <Deck />
-            <p className="deck-note">The two retired manga readers used a manga API that went offline. More code is on <a href={socials.github} {...ext}>GitHub</a>.</p>
+            <p className="deck-note"><a href={socials.github} {...ext}>More code on GitHub ↗</a></p>
           </div>
         </section>
 
@@ -88,46 +113,46 @@ export default function Home() {
           <div className="frame">
             <div className="career-head">
               <h2 className="h2 rise" id="career-title">Seven teams since 2010</h2>
-              <p className="rise" style={d(80)}>From PSD-to-HTML at Simplex to release captain at Reckon. Remote and work-from-home only.</p>
+              <p className="rise" style={d(80)}>I started by turning Photoshop designs into HTML at Simplex. Today I lead releases at Reckon and work remotely.</p>
             </div>
             <div className="career-body">
               <CareerRail />
               <ol className="jobs" role="list">
                 {jobs.map((j) => {
-                  const body = (
+                  const description = (
                     <>
-                      <p className="j-when">{j.when}</p>
-                      <div className="j-who"><h3>{j.company}</h3><p>{j.role}</p></div>
-                      <ul className="j-did">{j.did.map((t) => <li key={t}>{t}</li>)}</ul>
+                      <ul className="j-did">{j.did.map(t => <li key={t}>{t}</li>)}</ul>
                       <p className="j-tags">{j.tags}</p>
                     </>
                   )
-                  return j.now
-                    ? <HoloJob key={j.id} id={j.id}>{body}</HoloJob>
-                    : <li key={j.id} className="job rise" id={j.id}>{body}</li>
+                  return j.now ? (
+                    <HoloJob key={j.id} id={j.id}>
+                      <p className="j-when">{j.when}</p>
+                      <div className="j-who"><h3>{j.company}</h3><p>{j.role}</p></div>
+                      {description}
+                    </HoloJob>
+                  ) : (
+                    <li key={j.id} className="job rise" id={j.id}>
+                      <details>
+                        <summary>
+                          <span className="j-when">{j.when}</span>
+                          <strong>{j.company}</strong>
+                          <span className="past-role">{j.role}</span>
+                        </summary>
+                        {description}
+                      </details>
+                    </li>
+                  )
                 })}
               </ol>
             </div>
-
-            <h3 className="pro-title rise">Client work</h3>
-            <ul className="pro" role="list">
-              {clientWork.map((c, i) => (
-                <li key={c.name} className="pro-card rise" style={i ? d(i * 60) : undefined}>
-                  <p className="pro-role">{c.role}</p>
-                  <h4>{c.name}</h4>
-                  <p>{c.text}</p>
-                  <p className="pro-tags">{c.tags}</p>
-                  <p className="pro-links"><a href={c.href} {...ext}>{c.link}</a></p>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
         <section className="tools frame" id="tools" aria-labelledby="tools-title">
           <div className="tools-head">
             <h2 className="h2 rise" id="tools-title">What I build with</h2>
-            <p className="rise" style={d(80)}>The types in my deck, the tools I use every day, and the AI that works next to me.</p>
+            <p className="rise" style={d(80)}>My everyday stack for web, mobile and automation.</p>
           </div>
           <div className="tool-groups">
             {toolGroups.map((g) => (
@@ -179,7 +204,7 @@ export default function Home() {
               <a className="cl" href={socials.linkedin} {...ext}>LinkedIn</a>
               <a className="cl" href={socials.github} {...ext}>GitHub</a>
               <div className="cl-row">
-                <a className="cl" href={socials.twitter} {...ext}>Twitter</a>
+                <a className="cl" href={socials.x} {...ext}>X</a>
                 <a className="cl" href={socials.instagram} {...ext}>Instagram</a>
               </div>
             </div>
@@ -220,6 +245,7 @@ export default function Home() {
         </div>
       </footer>
 
+      <a className="to-top" href="#top" aria-label="Back to top" hidden>↑</a>
       <Reveal />
     </>
   )

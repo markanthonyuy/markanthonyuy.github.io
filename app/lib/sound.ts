@@ -19,12 +19,13 @@ let on: boolean | null = null
 const listeners = new Set<() => void>()
 
 export function soundsOn() {
-  if (on === null) on = load('sounds') !== 'off'
+  if (on === null) on = load('sounds') === 'on'
   return on
 }
 
 export function setSoundsOn(value: boolean) {
   on = value
+  if (value) loadSounds()
   save('sounds', value ? 'on' : 'off')
   listeners.forEach((l) => l())
 }

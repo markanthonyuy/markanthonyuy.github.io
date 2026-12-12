@@ -5,10 +5,10 @@ import { loadSounds, play, setSoundsOn, SOUND_TARGETS, soundFor, soundsOn, subsc
 
 /** The mute button. It also listens to the whole page and plays a click for every button and in-page link. */
 export default function SoundToggle() {
-  const on = useSyncExternalStore(subscribeSounds, soundsOn, () => true)
+  const on = useSyncExternalStore(subscribeSounds, soundsOn, () => false)
 
   useEffect(() => {
-    // load the samples on the first sign of a visitor, so the first click already has sound
+    if (!on) return
     const firsts = ['pointerover', 'touchstart', 'keydown', 'scroll'].map((t) => {
       const first = () => {
         loadSounds()
@@ -21,7 +21,6 @@ export default function SoundToggle() {
     let pressed: Element | null = null
     let pressedName: ReturnType<typeof soundFor> | null = null
     const down = (e: PointerEvent) => {
-      loadSounds()
       const el = (e.target as Element).closest(SOUND_TARGETS)
       if (!el || e.button > 0) return
       pressed = el
@@ -44,7 +43,7 @@ export default function SoundToggle() {
       document.removeEventListener('pointerdown', down, true)
       document.removeEventListener('click', click, true)
     }
-  }, [])
+  }, [on])
 
   return (
     <button
