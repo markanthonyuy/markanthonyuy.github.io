@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import CareerRail from './components/CareerRail'
 import Deck from './components/Deck'
+import Desk from './components/Desk'
 import Hand from './components/Hand'
 import HoloJob from './components/HoloJob'
 import MailLink from './components/MailLink'
@@ -172,11 +173,11 @@ export default function Home() {
           <div className="frame about-grid">
             <article className="letter rise">
               <h2 className="h2" id="about-title">Hello there</h2>
-              <p>I am Mark Anthony Uy. Most people call me Mac.</p>
-              <p>I started out turning PSDs into HTML. Then I became a software engineer in the BPO industry and built for Globe and TV5 Network.</p>
-              <p>My craft is the front-end: colour, contrast, type, motion, and pages that load fast. Every new tool I learn becomes a side project. That is how the deck got to twenty cards.</p>
-              <p>Away from the keyboard, I travel with my wife Bev and our kids, Uno and Una. We try the local food, from Philippine beaches to Japan and the Maldives.</p>
-              <p>I also watch the NBA and Dota 2 tournaments, read manga, and get lost in ancient history, astronomy and physics.</p>
+              <p>I am Mark Anthony Uy, but most people call me Mac.</p>
+              <p>I got my start turning Photoshop designs into HTML. Later, I built websites for Globe and TV5 Network. I still love the details of front-end work, from the way type looks to how fast a page loads.</p>
+              <p>I learn best by building something. That habit turned into the 20 side projects in my deck.</p>
+              <p>These days, I experiment with generative AI. My latest question: how much of the work behind faceless YouTube videos can I automate?</p>
+              <p>My wife Bev and I love travelling with our kids, Uno and Una, and trying the local food. I also read manga and get lost in ancient history, astronomy and physics.</p>
               <p className="sign">Mac<small>Front-end software engineer, Linux convert since Ubuntu</small></p>
               <div className="stub">
                 <span>Write to me</span>
@@ -184,12 +185,7 @@ export default function Home() {
               </div>
               {scallop('M0 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0Z')}
             </article>
-            <figure className="photo rise" style={d(120)}>
-              <div className="photo-tilt">
-                <Image src="/assets/me.jpg" width={400} height={400} alt="Mark Anthony Uy in a dark suit against a black background" loading="lazy" />
-              </div>
-              <figcaption>Husband to Bev, dad to Uno and Una.</figcaption>
-            </figure>
+            <Desk />
           </div>
         </section>
 

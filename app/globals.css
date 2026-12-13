@@ -361,11 +361,41 @@ select.chip { padding-inline: 14px; border-right: 12px solid transparent; }
 .stub a { font-weight: 800; font-size: var(--step-lead); letter-spacing: -0.03em; text-underline-offset: 6px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
 .stub a:hover { color: var(--blue); }
 .scallop { position: absolute; left: 0; top: 100%; width: 100%; height: 16px; fill: var(--paper); }
-.photo { grid-column: 9 / -1; margin: 40px 0 0; perspective: 1000px; }
-.photo-tilt { transform: rotateY(-16deg) rotateZ(3deg); transform-origin: left center; transition: transform 0.7s var(--ease); }
-.photo:hover .photo-tilt { transform: rotateY(0deg) rotateZ(0deg); }
-.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 25%; border: 12px solid var(--paper); border-radius: var(--radius); background: var(--ink); }
-.photo figcaption { position: relative; margin-top: 48px; font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+/* A strip of 32 frames. Hotspots use the artwork's 192 × 208 pixel grid. */
+.desk { grid-column: 8 / -1; margin: 0; align-self: center; }
+.desk-scene {
+  container-type: inline-size; aspect-ratio: 192 / 208; image-rendering: pixelated;
+  position: relative; border-radius: var(--radius); content-visibility: auto;
+  background: url('/assets/desk-day.webp') no-repeat 0 0 / 3200% 100%;
+}
+[data-theme="space"] .desk-scene { background-image: url('/assets/desk-space.webp'); }
+.desk button { cursor: pointer; border: 0; padding: 0; background: transparent; color: inherit; }
+.desk-scene button {
+  --px: calc(100cqw / 192);
+  position: absolute; left: calc(var(--x) * var(--px)); top: calc(var(--y) * var(--px));
+  width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px));
+}
+.desk-scene .window { --x: 20; --y: 10; --w: 152; --h: 80; }
+.desk-scene .code { --x: 27; --y: 92; --w: 48; --h: 43; }
+.desk-scene .preview { --x: 118; --y: 92; --w: 47; --h: 39; }
+.desk-scene .mug { --x: 145; --y: 131; --w: 35; --h: 36; }
+.desk-scene button[aria-pressed="true"] {
+  background: url('/assets/desk-secrets.webp') no-repeat
+    calc(-1 * var(--x) * var(--px)) calc(-1 * var(--y) * var(--px)) / 100cqw auto;
+}
+.desk-scene button:is(:hover, :focus-visible) {
+  outline: 2px dashed var(--yellow); outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.desk figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-weight: 600; }
+.desk small { display: block; font-size: var(--step-small); font-weight: 400; color: var(--muted); }
+.desk .desk-pause { display: none; flex: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: var(--radius); }
+@media (prefers-reduced-motion: no-preference) {
+  .desk .desk-pause { display: grid; place-items: center; }
+  .desk-scene { animation: desk-frames 6s steps(32, jump-none) infinite; }
+  [data-pixel="on"] .desk-scene { animation-timing-function: steps(32, jump-none) !important; }
+}
+@keyframes desk-frames { to { background-position-x: 100%; } }
 
 /* ---------- contact: the coupon ---------- */
 .contact { background: var(--paper); max-width: none; padding-block: clamp(72px, 7vw, 112px); }
@@ -540,7 +570,6 @@ select.chip { padding-inline: 14px; border-right: 12px solid transparent; }
 [data-theme="space"] .contact { background: none; }
 [data-theme="space"] .letter, [data-theme="space"] .postcard { background: var(--panel); color: var(--text); }
 [data-theme="space"] .scallop { fill: var(--panel); }
-[data-theme="space"] .photo img { border-color: var(--panel); }
 [data-theme="space"] .coupon::before, [data-theme="space"] .coupon::after { background: var(--void); }
 [data-theme="space"] .cl:hover { background: var(--void); }
 [data-theme="space"] .cl-main:hover { background: var(--paper); color: var(--ink); }
@@ -588,7 +617,7 @@ select.chip { padding-inline: 14px; border-right: 12px solid transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hand [data-pos], .card, .photo-tilt, .stamp, .btn, .chip, .cl, .art img, .job { transition: none; }
+  .hand [data-pos], .card, .stamp, .btn, .chip, .cl, .art img, .job { transition: none; }
   .cb-seg a, .cb-seg a::before, .rocket, .rk-ship, .cb-here { transition: none; }
   .job.flash { animation: none; }
 }
@@ -625,8 +654,8 @@ select.chip { padding-inline: 14px; border-right: 12px solid transparent; }
   .j-who { grid-column: 4 / -1; }
   .j-did, .j-tags { grid-column: 4 / -1; }
   .tools-head { position: static; margin-bottom: 56px; }
-  .letter, .photo { grid-column: 1 / -1; }
-  .photo { max-width: 420px; margin: 56px 12px 0 0; }
+  .letter, .desk { grid-column: 1 / -1; }
+  .desk { width: min(100%, 540px); margin: 56px auto 0; }
   .coupon { grid-template-columns: 1fr; }
   .coupon::before, .coupon::after { display: none; }
   .coupon-links { border-left: 0; border-top: 6px dotted var(--paper); }

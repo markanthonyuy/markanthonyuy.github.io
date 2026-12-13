@@ -76,7 +76,7 @@ export default function Hand() {
                   </span>
                   <span className="stats">
                     <span><b>Stack</b> React &amp; TypeScript</span>
-                    <span><b>Off duty</b> NBA &amp; Dota 2</span>
+                    <span><b>Exploring</b> Generative AI</span>
                     <span><b>Power-up</b> Curiosity</span>
                   </span>
                 </span>

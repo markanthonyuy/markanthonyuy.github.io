@@ -96,12 +96,12 @@ export type Job = {
 }
 
 export const jobs: Job[] = [
-  { id: 'job-reckon', company: 'Reckon', short: 'Reckon', span: '2022–now', years: 4, when: '2022 – now', role: 'Senior Front-end Engineer', now: true, did: ['I build payroll features and turn product requirements into development and testing tasks.', 'As release captain, I lead testing and manage blue-green deployments from staging to production.'], tags: 'React · Next.js · TypeScript · TanStack · Apollo · GraphQL' },
-  { id: 'job-penbrothers', company: 'Pen Brothers', short: 'Pen Bros', span: '2021–2022', years: 1, when: '2021 – 2022', role: 'Full Stack Developer', did: ['I built a mobile app for iOS and Android, and its web admin.'], tags: 'React Native · Expo · TypeScript · GraphQL · Node.js · AWS Amplify' },
-  { id: 'job-bssingapore', company: 'BS Singapore', short: 'BS Singapore', span: '2016–2021', years: 5, when: '2016 – 2021', role: 'Senior Front-end Developer', did: ['I built new website features and responsive layouts, and fixed production bugs.'], tags: 'PHP · JavaScript · jQuery · Sass · HTML · Git and SVN' },
-  { id: 'job-oqs', company: 'Outsourced QA Services', short: 'OQS', span: '2015', years: 1, when: '2015', role: 'Senior Front-end Developer', did: ['I built new features and improved the responsive design.'], tags: 'JavaScript · jQuery · CSS · Bash' },
-  { id: 'job-stratpoint', company: 'Stratpoint Global Outsourcing', short: 'Stratpoint', span: '2012–2014', years: 2, when: '2012 – 2014', role: 'Software Engineer', did: ['I built website features and responsive layouts, and fixed bugs, for clients such as Globe and TV5.'], tags: 'JavaScript · PHP · MySQL · Linux' },
-  { id: 'job-ilium', company: 'Ilium Philippines', short: 'Ilium', span: '2010–2012', years: 2, when: '2010 – 2012', role: 'Technical Consultant', did: ['I built website features and responsive layouts.'], tags: 'JavaScript · jQuery · CSS' },
+  { id: 'job-reckon', company: 'Reckon', short: 'Reckon', span: 'Now', years: 4, when: 'Now', role: 'Senior Front-end Engineer', now: true, did: ['I build payroll features and turn product requirements into development and testing tasks.', 'As release captain, I lead testing and manage blue-green deployments from staging to production.'], tags: 'React · Next.js · TypeScript · TanStack · Apollo · GraphQL' },
+  { id: 'job-penbrothers', company: 'Pen Brothers', short: 'Pen Bros', span: '2021–2022', years: 1, when: '2021 – 2022', role: 'Full Stack Developer', did: ['After years of building websites, I took my front-end experience into mobile development. I built an app for iOS and Android with React Native, Expo and TypeScript.', 'I also built the web interface that administrators used to manage the app.'], tags: 'React Native · Expo · TypeScript · GraphQL · Node.js · AWS Amplify' },
+  { id: 'job-bssingapore', company: 'BS Singapore', short: 'BS Singapore', span: '2016–2021', years: 5, when: '2016 – 2021', role: 'Senior Front-end Developer', did: ['Over five years at BS Singapore, I balanced new feature development with maintaining live websites.', 'I built responsive layouts with HTML and Sass and added interactive features with JavaScript and jQuery. When bugs surfaced in production, I tracked down the cause and fixed them.'], tags: 'PHP · JavaScript · jQuery · Sass · HTML · Git and SVN' },
+  { id: 'job-oqs', company: 'Outsourced QA Services', short: 'OQS', span: '2015', years: 1, when: '2015', role: 'Senior Front-end Developer', did: ['I added new features to existing websites with JavaScript and jQuery.', 'I also refined the responsive design, adjusting the CSS to change how content flowed as screens got narrower.'], tags: 'JavaScript · jQuery · CSS · Bash' },
+  { id: 'job-stratpoint', company: 'Stratpoint Global Outsourcing', short: 'Stratpoint', span: '2012–2014', years: 2, when: '2012 – 2014', role: 'Software Engineer', did: ['I built features for client websites, including projects for Globe and TV5. I worked with JavaScript, PHP and MySQL.', 'Alongside new development, I fixed bugs in existing features and adapted page layouts for both desktop and mobile screens.'], tags: 'JavaScript · PHP · MySQL · Linux' },
+  { id: 'job-ilium', company: 'Ilium Philippines', short: 'Ilium', span: '2010–2012', years: 2, when: '2010 – 2012', role: 'Technical Consultant', did: ['At Ilium, I moved beyond turning Photoshop designs into HTML. I started building interactive website features with JavaScript and jQuery.', 'I also wrote CSS to make page layouts adapt to different screen sizes.'], tags: 'JavaScript · jQuery · CSS' },
   { id: 'job-simplex', company: 'Simplex Internet', short: 'Simplex', span: '2010', years: 1, when: '2010', role: 'Front-End Web Developer', did: ['I turned PSD designs into pixel-perfect HTML. This is where it started.'], tags: 'JavaScript · jQuery · CSS · HTML' },
 ]
 
@@ -143,7 +143,10 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
       { pip: 't-jquery', label: 'TanStack', note: 'at Reckon and in my own apps' },
       { pip: 't-js', label: 'JavaScript and TypeScript', note: 'since day one' },
       { pip: 't-pug', label: 'HTML and CSS', note: 'since PSD-to-HTML' },
-      { pip: 't-svelte', label: 'Node.js and PHP', note: 'the back end' },
+      { pip: 't-svelte', label: 'Node.js' },
+      { pip: 't-react', label: 'GraphQL' },
+      { pip: 't-mac', label: 'REST API' },
+      { pip: 't-jquery', label: 'PHP' },
     ],
   },
   {
@@ -173,9 +176,17 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
     title: 'Styling and tools',
     items: [
       { pip: 't-react', label: 'Sass and Tailwind CSS' },
-      { pip: 't-mac', label: 'Material UI and Bootstrap' },
+      { pip: 't-mac', label: 'shadcn/ui and Chakra UI' },
       { pip: 't-svelte', label: 'Firebase and serverless', note: '3 projects' },
-      { pip: 't-js', label: 'Git, Bash and Linux', note: 'Ubuntu first' },
+      { pip: 't-next', label: 'PocketBase' },
+      { pip: 't-react', label: 'Supabase' },
+      { pip: 't-js', label: 'Git' },
+      { pip: 't-jquery', label: 'Git worktrees' },
+      { pip: 't-react', label: 'Lazygit' },
+      { pip: 't-mac', label: 'Bash' },
+      { pip: 't-svelte', label: 'Linux', note: 'Ubuntu first' },
+      { pip: 't-next', label: 'Tailscale' },
+      { pip: 't-jquery', label: 'Docker' },
       { pip: 't-next', label: 'Visual Studio Code' },
       { pip: 't-pug', label: 'Google Lighthouse', note: 'my friend' },
     ],
