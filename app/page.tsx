@@ -1,7 +1,7 @@
 import Image from 'next/image'
+import AboutViews from './components/AboutViews'
 import CareerRail from './components/CareerRail'
 import Deck from './components/Deck'
-import Desk from './components/Desk'
 import Hand from './components/Hand'
 import HoloJob from './components/HoloJob'
 import MailLink from './components/MailLink'
@@ -116,7 +116,7 @@ export default function Home() {
               <h2 className="h2 rise" id="career-title">Seven teams since 2010</h2>
               <p className="rise" style={d(80)}>I started by turning Photoshop designs into HTML at Simplex. Today I lead releases at Reckon and work remotely.</p>
             </div>
-            <div className="career-body">
+            <div className="career-body" style={{ '--teams': jobs.length } as React.CSSProperties}>
               <CareerRail />
               <ol className="jobs" role="list">
                 {jobs.map((j) => {
@@ -153,7 +153,7 @@ export default function Home() {
         <section className="tools frame" id="tools" aria-labelledby="tools-title">
           <div className="tools-head">
             <h2 className="h2 rise" id="tools-title">What I build with</h2>
-            <p className="rise" style={d(80)}>My everyday stack for web, mobile and automation.</p>
+            <p className="rise" style={d(80)}>My everyday stack for web, mobile, video and automation.</p>
           </div>
           <div className="tool-groups">
             {toolGroups.map((g) => (
@@ -176,7 +176,11 @@ export default function Home() {
               <p>I am Mark Anthony Uy, but most people call me Mac.</p>
               <p>I got my start turning Photoshop designs into HTML. Later, I built websites for Globe and TV5 Network. I still love the details of front-end work, from the way type looks to how fast a page loads.</p>
               <p>I learn best by building something. That habit turned into the 20 side projects in my deck.</p>
-              <p>These days, I experiment with generative AI. My latest question: how much of the work behind faceless YouTube videos can I automate?</p>
+              <p>
+                I run multiple faceless YouTube channels, including <a className="text-link" href="https://www.youtube.com/@KakakaPH" {...ext}>@KakakaPH</a> and{' '}
+                <a className="text-link" href="https://www.youtube.com/@Unti-unti-UU" {...ext}>@Unti-unti-UU</a>.
+                My latest question: how much of the work behind each video can I automate with generative AI?
+              </p>
               <p>My wife Bev and I love travelling with our kids, Uno and Una, and trying the local food. I also read manga and get lost in ancient history, astronomy and physics.</p>
               <p className="sign">Mac<small>Front-end software engineer, Linux convert since Ubuntu</small></p>
               <div className="stub">
@@ -185,7 +189,7 @@ export default function Home() {
               </div>
               {scallop('M0 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0Z')}
             </article>
-            <Desk />
+            <AboutViews />
           </div>
         </section>
 

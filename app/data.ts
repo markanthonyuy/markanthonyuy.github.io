@@ -86,8 +86,6 @@ export type Job = {
   short: string
   /** tooltip on the career rail */
   span: string
-  /** years, sets the height of the rail segment */
-  years: number
   when: string
   role: string
   did: string[]
@@ -96,21 +94,13 @@ export type Job = {
 }
 
 export const jobs: Job[] = [
-  { id: 'job-reckon', company: 'Reckon', short: 'Reckon', span: 'Now', years: 4, when: 'Now', role: 'Senior Front-end Engineer', now: true, did: ['I build payroll features and turn product requirements into development and testing tasks.', 'As release captain, I lead testing and manage blue-green deployments from staging to production.'], tags: 'React · Next.js · TypeScript · TanStack · Apollo · GraphQL' },
-  { id: 'job-penbrothers', company: 'Pen Brothers', short: 'Pen Bros', span: '2021–2022', years: 1, when: '2021 – 2022', role: 'Full Stack Developer', did: ['After years of building websites, I took my front-end experience into mobile development. I built an app for iOS and Android with React Native, Expo and TypeScript.', 'I also built the web interface that administrators used to manage the app.'], tags: 'React Native · Expo · TypeScript · GraphQL · Node.js · AWS Amplify' },
-  { id: 'job-bssingapore', company: 'BS Singapore', short: 'BS Singapore', span: '2016–2021', years: 5, when: '2016 – 2021', role: 'Senior Front-end Developer', did: ['Over five years at BS Singapore, I balanced new feature development with maintaining live websites.', 'I built responsive layouts with HTML and Sass and added interactive features with JavaScript and jQuery. When bugs surfaced in production, I tracked down the cause and fixed them.'], tags: 'PHP · JavaScript · jQuery · Sass · HTML · Git and SVN' },
-  { id: 'job-oqs', company: 'Outsourced QA Services', short: 'OQS', span: '2015', years: 1, when: '2015', role: 'Senior Front-end Developer', did: ['I added new features to existing websites with JavaScript and jQuery.', 'I also refined the responsive design, adjusting the CSS to change how content flowed as screens got narrower.'], tags: 'JavaScript · jQuery · CSS · Bash' },
-  { id: 'job-stratpoint', company: 'Stratpoint Global Outsourcing', short: 'Stratpoint', span: '2012–2014', years: 2, when: '2012 – 2014', role: 'Software Engineer', did: ['I built features for client websites, including projects for Globe and TV5. I worked with JavaScript, PHP and MySQL.', 'Alongside new development, I fixed bugs in existing features and adapted page layouts for both desktop and mobile screens.'], tags: 'JavaScript · PHP · MySQL · Linux' },
-  { id: 'job-ilium', company: 'Ilium Philippines', short: 'Ilium', span: '2010–2012', years: 2, when: '2010 – 2012', role: 'Technical Consultant', did: ['At Ilium, I moved beyond turning Photoshop designs into HTML. I started building interactive website features with JavaScript and jQuery.', 'I also wrote CSS to make page layouts adapt to different screen sizes.'], tags: 'JavaScript · jQuery · CSS' },
-  { id: 'job-simplex', company: 'Simplex Internet', short: 'Simplex', span: '2010', years: 1, when: '2010', role: 'Front-End Web Developer', did: ['I turned PSD designs into pixel-perfect HTML. This is where it started.'], tags: 'JavaScript · jQuery · CSS · HTML' },
-]
-
-export const railTicks = [
-  { label: 'Now', p: 0, g: '0px' },
-  { label: '2022', p: 0.25, g: '2px' },
-  { label: '2018', p: 0.5, g: '8px' },
-  { label: '2014', p: 0.75, g: '16px' },
-  { label: '2010', p: 1, g: '24px' },
+  { id: 'job-reckon', company: 'Reckon', short: 'Reckon', span: 'Now', when: 'Now', role: 'Senior Front-end Engineer', now: true, did: ['I build payroll features and turn product requirements into development and testing tasks.', 'As release captain, I lead testing and manage blue-green deployments from staging to production.'], tags: 'React · Next.js · TypeScript · TanStack · Apollo · GraphQL' },
+  { id: 'job-penbrothers', company: 'Pen Brothers', short: 'Pen Bros', span: '2021–2022', when: '2021 – 2022', role: 'Full Stack Developer', did: ['After years of building websites, I took my front-end experience into mobile development. I built an app for iOS and Android with React Native, Expo and TypeScript.', 'I also built the web interface that administrators used to manage the app.'], tags: 'React Native · Expo · TypeScript · GraphQL · Node.js · AWS Amplify' },
+  { id: 'job-bssingapore', company: 'BS Singapore', short: 'BS Singapore', span: '2016–2021', when: '2016 – 2021', role: 'Senior Front-end Developer', did: ['Over five years at BS Singapore, I balanced new feature development with maintaining live websites.', 'I built responsive layouts with HTML and Sass and added interactive features with JavaScript and jQuery. When bugs surfaced in production, I tracked down the cause and fixed them.'], tags: 'PHP · JavaScript · jQuery · Sass · HTML · Git and SVN' },
+  { id: 'job-oqs', company: 'Outsourced QA Services', short: 'OQS', span: '2015', when: '2015', role: 'Senior Front-end Developer', did: ['I added new features to existing websites with JavaScript and jQuery.', 'I also refined the responsive design, adjusting the CSS to change how content flowed as screens got narrower.'], tags: 'JavaScript · jQuery · CSS · Bash' },
+  { id: 'job-stratpoint', company: 'Stratpoint Global Outsourcing', short: 'Stratpoint', span: '2012–2014', when: '2012 – 2014', role: 'Software Engineer', did: ['I built features for client websites, including projects for Globe and TV5. I worked with JavaScript, PHP and MySQL.', 'Alongside new development, I fixed bugs in existing features and adapted page layouts for both desktop and mobile screens.'], tags: 'JavaScript · PHP · MySQL · Linux' },
+  { id: 'job-ilium', company: 'Ilium Philippines', short: 'Ilium', span: '2010–2012', when: '2010 – 2012', role: 'Technical Consultant', did: ['At Ilium, I moved beyond turning Photoshop designs into HTML. I started building interactive website features with JavaScript and jQuery.', 'I also wrote CSS to make page layouts adapt to different screen sizes.'], tags: 'JavaScript · jQuery · CSS' },
+  { id: 'job-simplex', company: 'Simplex Internet', short: 'Simplex', span: '2010', when: '2010', role: 'Front-End Web Developer', did: ['I turned PSD designs into pixel-perfect HTML. This is where it started.'], tags: 'JavaScript · jQuery · CSS · HTML' },
 ]
 
 export const clientWork = [
@@ -154,13 +144,27 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
     items: [
       { pip: 't-pug', label: 'Claude Code', note: 'my daily pair' },
       { pip: 't-next', label: 'Pi', note: 'coding agent' },
+      { pip: 't-js', label: 'Superpowers skills' },
       { pip: 't-svelte', label: 'Herdr', note: 'where my agents run' },
       { pip: 't-mac', label: 'GitHub Copilot and ChatGPT' },
       { pip: 't-react', label: 'Agentic coding', note: 'plan, build, review' },
       { pip: 't-js', label: 'Prompt and context engineering' },
       { pip: 't-svelte', label: 'n8n', note: 'AI workflows and automation' },
       { pip: 't-jquery', label: 'LLM integration', note: 'AI features in apps' },
-      { pip: 't-react', label: 'ComfyUI', note: 'image and video workflows' },
+    ],
+  },
+  {
+    title: 'YouTube channels',
+    items: [
+      { pip: 't-svelte', label: 'HyperFrames', note: 'KakakaPH' },
+      { pip: 't-react', label: 'Remotion', note: 'Unti-Unti' },
+      { pip: 't-mac', label: 'GSAP and Three.js', note: 'animation' },
+      { pip: 't-jquery', label: 'Draw Things and ComfyUI', note: 'images' },
+      { pip: 't-js', label: 'Kokoro TTS', note: 'voiceovers' },
+      { pip: 't-next', label: 'whisper.cpp', note: 'caption timing' },
+      { pip: 't-pug', label: 'FFmpeg', note: 'audio and video' },
+      { pip: 't-react', label: 'Telegram bot', note: 'approvals' },
+      { pip: 't-svelte', label: 'YouTube Data API', note: 'scheduled uploads' },
     ],
   },
   {
@@ -187,10 +191,33 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
       { pip: 't-svelte', label: 'Linux', note: 'Ubuntu first' },
       { pip: 't-next', label: 'Tailscale' },
       { pip: 't-jquery', label: 'Docker' },
-      { pip: 't-next', label: 'Visual Studio Code' },
-      { pip: 't-pug', label: 'Google Lighthouse', note: 'my friend' },
+      { pip: 't-next', label: 'Visual Studio Code', note: 'Rarely using now' },
     ],
   },
+]
+
+// Natural Earth country IDs and [longitude, latitude] for the globe, not trip locations.
+export type Destination = { id: string; name: string; flag: string; center: [number, number] }
+
+export const travels: Destination[] = [
+  { id: 'BEL', name: 'Belgium', flag: '🇧🇪', center: [4.7, 50.7] },
+  { id: 'CZE', name: 'Czech Republic', flag: '🇨🇿', center: [15.4, 49.9] },
+  { id: 'FRA', name: 'France', flag: '🇫🇷', center: [2.5, 46.7] },
+  { id: 'DEU', name: 'Germany', flag: '🇩🇪', center: [10, 51] },
+  { id: 'HUN', name: 'Hungary', flag: '🇭🇺', center: [19.4, 47] },
+  { id: 'IDN', name: 'Indonesia', flag: '🇮🇩', center: [114, -1.5] },
+  { id: 'ITA', name: 'Italy', flag: '🇮🇹', center: [12.5, 43] },
+  { id: 'JPN', name: 'Japan', flag: '🇯🇵', center: [138.4, 36.1] },
+  { id: 'MYS', name: 'Malaysia', flag: '🇲🇾', center: [102, 4.2] },
+  { id: 'NLD', name: 'Netherlands', flag: '🇳🇱', center: [5.6, 52.2] },
+  { id: 'PHL', name: 'Philippines', flag: '🇵🇭', center: [121.1, 15.5] },
+  { id: 'SGP', name: 'Singapore', flag: '🇸🇬', center: [103.82, 1.36] },
+  { id: 'SVK', name: 'Slovakia', flag: '🇸🇰', center: [19.5, 48.7] },
+  { id: 'KOR', name: 'South Korea', flag: '🇰🇷', center: [128, 36.3] },
+  { id: 'CHE', name: 'Switzerland', flag: '🇨🇭', center: [8.2, 46.8] },
+  { id: 'TWN', name: 'Taiwan', flag: '🇹🇼', center: [120.9, 23.7] },
+  { id: 'THA', name: 'Thailand', flag: '🇹🇭', center: [101, 15.5] },
+  { id: 'USA', name: 'United States', flag: '🇺🇸', center: [-98.6, 39.5] },
 ]
 
 export const socials = {
