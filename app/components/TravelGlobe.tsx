@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import type { FeatureCollection } from 'geojson'
 import { travels, type Destination } from '../data'
 import { destinationAt, drawGlobe, type Center } from '../lib/globe'
@@ -22,7 +22,7 @@ export default function TravelGlobe() {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/assets/world.json', { signal: controller.signal })
+    fetch('/assets/world.json', { signal: controller.signal, priority: 'low' })
       .then(response => {
         if (!response.ok) throw new Error(response.statusText)
         return response.json()
@@ -32,11 +32,13 @@ export default function TravelGlobe() {
     return () => controller.abort()
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const surface = canvas.current
     const ctx = surface?.getContext('2d')
     if (!surface || !ctx || !world) return
 
+    // Paint the first frame behind the desk. Only animate while the globe is visible.
+    drawGlobe(ctx, world, center.current, space, selected)
     let frame = 0
     let last = 0
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -63,14 +65,15 @@ export default function TravelGlobe() {
       drawGlobe(ctx, world, center.current, space, selected)
       if (moving) frame = requestAnimationFrame(draw)
     }
+    let visible = false
     const start = () => {
       cancelAnimationFrame(frame)
       last = 0
-      frame = requestAnimationFrame(draw)
+      if (visible) frame = requestAnimationFrame(draw)
     }
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) start()
-      else cancelAnimationFrame(frame)
+      visible = entry.isIntersecting
+      start()
     })
     observer.observe(surface)
     motion.addEventListener('change', start)
@@ -111,6 +114,8 @@ export default function TravelGlobe() {
     if (ctx) drawGlobe(ctx, world, center.current, space)
   }
 
+  if (!world && !error) return <div className="globe-loading" role="status" aria-label="Loading travel globe" />
+
   const label = hovered ?? selected
   return (
     <figure className="travel">
@@ -141,7 +146,7 @@ export default function TravelGlobe() {
             }}
             onLostPointerCapture={() => { drag.current = null }}
           />
-          <output>{label ? `${label.flag} ${label.name}` : world ? 'Drag to rotate' : 'Loading map…'}</output>
+          <output>{label ? `${label.flag} ${label.name}` : 'Drag to rotate'}</output>
           <button type="button" className="spin" aria-label={spinning ? 'Pause rotation' : 'Start rotation'}
             onClick={() => { setSelected(undefined); setSpinning(!spinning) }}>
             <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">

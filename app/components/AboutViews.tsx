@@ -5,7 +5,8 @@ import { useRef, useState } from 'react'
 import Desk from './Desk'
 
 const TravelGlobe = dynamic(() => import('./TravelGlobe'), {
-  loading: () => <p role="status">Loading globe…</p>,
+  ssr: false,
+  loading: () => <div className="globe-loading" role="status" aria-label="Loading travel globe" />,
 })
 
 export default function AboutViews() {
@@ -37,7 +38,7 @@ export default function AboutViews() {
         </button>
       </div>
       <div hidden={travel}><Desk onTravel={openTravel} /></div>
-      {travel && <TravelGlobe />}
+      <div hidden={!travel}><TravelGlobe /></div>
     </div>
   )
 }
