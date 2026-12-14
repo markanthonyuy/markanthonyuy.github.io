@@ -4,8 +4,8 @@ import test from 'node:test'
 import { geoContains } from 'd3-geo'
 import * as data from '../app/data.ts'
 
-test('every family destination has a distinct country and an inland focus point', () => {
-  assert.equal(data.travels.length, 18)
+test('each family destination has a distinct map feature and an inland focus point', () => {
+  assert.equal(data.travels.length, 23)
   assert.ok(data.travels.some(place => place.id === 'PHL' && place.name === 'Philippines'))
   const { features } = JSON.parse(readFileSync(new URL('../public/assets/world.json', import.meta.url)))
   assert.equal(new Set(data.travels.map(place => place.id)).size, data.travels.length)

@@ -200,15 +200,19 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
 export type Destination = { id: string; name: string; flag: string; center: [number, number] }
 
 export const travels: Destination[] = [
+  { id: 'AUT', name: 'Austria', flag: '🇦🇹', center: [14.1, 47.6] },
   { id: 'BEL', name: 'Belgium', flag: '🇧🇪', center: [4.7, 50.7] },
   { id: 'CZE', name: 'Czech Republic', flag: '🇨🇿', center: [15.4, 49.9] },
   { id: 'FRA', name: 'France', flag: '🇫🇷', center: [2.5, 46.7] },
   { id: 'DEU', name: 'Germany', flag: '🇩🇪', center: [10, 51] },
+  { id: 'HKG', name: 'Hong Kong', flag: '🇭🇰', center: [114.2, 22.4] },
   { id: 'HUN', name: 'Hungary', flag: '🇭🇺', center: [19.4, 47] },
   { id: 'IDN', name: 'Indonesia', flag: '🇮🇩', center: [114, -1.5] },
   { id: 'ITA', name: 'Italy', flag: '🇮🇹', center: [12.5, 43] },
   { id: 'JPN', name: 'Japan', flag: '🇯🇵', center: [138.4, 36.1] },
+  { id: 'MAC', name: 'Macau', flag: '🇲🇴', center: [113.54, 22.222] },
   { id: 'MYS', name: 'Malaysia', flag: '🇲🇾', center: [102, 4.2] },
+  { id: 'MDV', name: 'Maldives', flag: '🇲🇻', center: [73.505, 4.175] },
   { id: 'NLD', name: 'Netherlands', flag: '🇳🇱', center: [5.6, 52.2] },
   { id: 'PHL', name: 'Philippines', flag: '🇵🇭', center: [121.1, 15.5] },
   { id: 'SGP', name: 'Singapore', flag: '🇸🇬', center: [103.82, 1.36] },
@@ -218,6 +222,7 @@ export const travels: Destination[] = [
   { id: 'TWN', name: 'Taiwan', flag: '🇹🇼', center: [120.9, 23.7] },
   { id: 'THA', name: 'Thailand', flag: '🇹🇭', center: [101, 15.5] },
   { id: 'USA', name: 'United States', flag: '🇺🇸', center: [-98.6, 39.5] },
+  { id: 'VAT', name: 'Vatican City', flag: '🇻🇦', center: [12.4534, 41.9033] },
 ]
 
 export const socials = {

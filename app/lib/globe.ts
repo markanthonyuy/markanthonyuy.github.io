@@ -3,6 +3,7 @@ import type { FeatureCollection } from 'geojson'
 import { travels, type Destination } from '../data'
 
 export type Center = [number, number]
+const markerRadius = 2.8
 const grid = geoGraticule().step([20, 20])()
 const visited = new Map(travels.map(place => [place.id, place]))
 
@@ -16,8 +17,6 @@ export function destinationAt(world: FeatureCollection, center: Center, point: C
   const projection = project(center)
   const location = projection.invert!(point)
   if (!location) return
-  const country = world.features.find(f => visited.has(String(f.id)) && geoContains(f, location))
-  if (country) return visited.get(String(country.id))
 
   // Give small islands and countries such as Singapore a usable touch target.
   let nearest: Destination | undefined
@@ -31,7 +30,10 @@ export function destinationAt(world: FeatureCollection, center: Center, point: C
       distance = gap
     }
   }
-  return nearest
+  // A tap on a marker takes priority over the surrounding country, such as Italy.
+  if (distance <= markerRadius) return nearest
+  const country = world.features.find(f => visited.has(String(f.id)) && geoContains(f, location))
+  return country ? visited.get(String(country.id)) : nearest
 }
 
 export function drawGlobe(ctx: CanvasRenderingContext2D, world: FeatureCollection, center: Center, space: boolean, selected?: Destination) {
@@ -65,11 +67,9 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, world: FeatureCollectio
     ctx.stroke()
   }
 
-  for (const place of travels) {
-    if (geoDistance(center, place.center) >= Math.PI / 2) continue
-    const [x, y] = projection(place.center)!
+  function marker(x: number, y: number) {
     ctx.beginPath()
-    ctx.arc(x, y, 2.8, 0, Math.PI * 2)
+    ctx.arc(x, y, markerRadius, 0, Math.PI * 2)
     ctx.fillStyle = accent
     ctx.fill()
     ctx.strokeStyle = space ? '#44273b' : '#fff'
@@ -77,8 +77,15 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, world: FeatureCollectio
     ctx.stroke()
   }
 
+  // Draw the selected marker last so nearby places cannot cover it.
+  for (const place of travels) {
+    if (place !== selected && geoDistance(center, place.center) < Math.PI / 2) {
+      marker(...projection(place.center)!)
+    }
+  }
   if (selected && geoDistance(center, selected.center) < Math.PI / 2) {
     const [x, y] = projection(selected.center)!
+    marker(x, y)
     ctx.beginPath()
     ctx.arc(x, y, 9, 0, Math.PI * 2)
     ctx.strokeStyle = space ? '#fff' : '#15120f'

@@ -120,14 +120,14 @@ export default function TravelGlobe() {
   return (
     <figure className="travel">
       <figcaption>
-        <strong>{travels.length} countries · 3 continents</strong>
+        <strong>{travels.length} destinations · 3 continents</strong>
         <span>Collecting memories with Bev, Uno and Una.</span>
       </figcaption>
       {error ? <p role="status">The map could not load. Our destinations are listed below.</p> : (
         <div className="globe-stage">
           <canvas
             className="globe" ref={canvas} width="800" height="800"
-            aria-label="Globe with our family destinations highlighted. Select a country below to center it."
+            aria-label="Globe with our family destinations highlighted. Select a destination below to center it."
             onPointerEnter={e => setOverGlobe(e.pointerType === 'mouse')}
             onPointerLeave={() => { setOverGlobe(false); setHovered(undefined) }}
             onPointerDown={e => {
@@ -155,7 +155,7 @@ export default function TravelGlobe() {
           </button>
         </div>
       )}
-      <ul className="destinations" aria-label="Countries we have visited">
+      <ul className="destinations" aria-label="Places we have visited">
         {travels.map(place => (
           <li key={place.id}>
             <button type="button" disabled={!world} aria-pressed={selected === place}
