@@ -20,7 +20,7 @@ export default function Reveal() {
       }
       top.hidden = visible.size > 0
     })
-    document.querySelectorAll('#top, .rocket').forEach(el => edges.observe(el))
+    document.querySelectorAll('#top, footer .rocket').forEach(el => edges.observe(el))
     if (reducedMotion()) {
       items.forEach(el => el.classList.add('in'))
       return () => edges.disconnect()

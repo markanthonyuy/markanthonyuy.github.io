@@ -245,7 +245,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <a className="to-top" href="#top" aria-label="Back to top" hidden>↑</a>
+      <Rocket floating />
       <Reveal />
     </>
   )

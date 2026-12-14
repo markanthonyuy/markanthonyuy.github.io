@@ -4,11 +4,14 @@ import { useState } from 'react'
 import { reducedMotion } from '../lib/root'
 
 /** "Back to top": the rocket lifts off, then the page flies up. */
-export default function Rocket() {
+export default function Rocket({ floating = false }: { floating?: boolean }) {
+  const className = floating ? 'rocket to-top' : 'rocket'
   const [launch, setLaunch] = useState(false)
   return (
     <a
-      className={launch ? 'rocket launch' : 'rocket'}
+      className={launch ? `${className} launch` : className}
+      hidden={floating}
+      aria-label={floating ? 'Back to top' : undefined}
       href="#top"
       onClick={(e) => {
         if (launch || reducedMotion()) return
@@ -29,7 +32,7 @@ export default function Rocket() {
           <path className="rk-fin" d="M9 24l-6 10v4l6-4zM23 24l6 10v4l-6-4z" />
         </svg>
       </span>
-      Back to top
+      {!floating && 'Back to top'}
     </a>
   )
 }
